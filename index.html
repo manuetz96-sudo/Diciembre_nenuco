@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diciembre con mi Nenuco</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#fbf1e1; --papel:#fffaf3; --rojo:#a52d2d; --rojo-claro:#ff6b63;
+  --verde:#2f4a3d; --verde-claro:#8fe6c8; --tinta:#1f3a2e; --cafe:#3a2a22;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#f7ebe6;color:var(--cafe);font-family:Outfit,system-ui,sans-serif;min-height:100vh;padding:20px 14px 48px}
+.tarjeta{max-width:520px;margin:0 auto;background:var(--crema);border:1px solid #eadbc6;border-radius:28px;padding:34px 18px 26px}
+h1{font-family:Fraunces,Georgia,serif;font-weight:900;color:var(--tinta);font-size:clamp(2.6rem,12vw,3.6rem);line-height:1.02;text-align:center;margin:0}
+.de{text-align:center;color:#7a6a5c;font-size:1.1rem;margin:10px 0 0}
+.adorno{display:block;margin:14px auto 0}
+.cuenta{display:flex;justify-content:center;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin:22px 0 4px;color:var(--rojo)}
+.cuenta b{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:3rem;line-height:1}
+.cuenta span{font-weight:500;color:var(--cafe);font-size:1rem;margin-left:4px}
+.cuenta-nota{text-align:center;color:#7a6a5c;font-size:.95rem;margin:0 0 26px;min-height:1.3em}
+h2{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:1.6rem;color:var(--tinta);margin:0 0 14px 6px}
+.rejilla{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-flow:dense;gap:10px;padding:0 6px}
+.dia{position:relative;aspect-ratio:1;border:0;border-radius:18px;padding:0;cursor:pointer;color:#fff;font:inherit;box-shadow:0 2px 6px rgba(60,30,20,.12);transition:transform .15s}
+.dia.ancho{grid-column:span 2;aspect-ratio:2.1}
+.dia::before{content:"";position:absolute;inset:7px;border:2px dashed rgba(255,255,255,.6);border-radius:12px;pointer-events:none}
+.dia .num{position:absolute;left:12px;bottom:6px;font-family:Fraunces,Georgia,serif;font-weight:900;font-size:clamp(1.9rem,9vw,2.6rem);line-height:1}
+.dia:active{transform:scale(.96)}
+.dia:focus-visible{outline:3px solid var(--tinta);outline-offset:2px}
+.dia .marca{position:absolute;top:11px;right:11px;width:18px;height:18px;opacity:.95}
+.dia.cerrado{filter:saturate(.55) brightness(.97)}
+.dia.hoy{animation:late 2.2s ease-in-out infinite}
+@keyframes late{0%,100%{box-shadow:0 0 0 0 rgba(165,45,45,.45)}50%{box-shadow:0 0 0 7px rgba(165,45,45,0)}}
+.rojo-puntos{background:radial-gradient(circle,#ff7b74 2.5px,transparent 3px) 0 0/22px 22px,var(--rojo)}
+.verde{background:var(--verde)}
+.crema-rayas{background:repeating-linear-gradient(135deg,#fff 0 10px,#f6ede1 10px 20px);color:var(--cafe)}
+.verde-cuadros{background:repeating-linear-gradient(0deg,rgba(143,230,200,.6) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(143,230,200,.6) 0 2px,transparent 2px 14px),var(--verde)}
+.rojo-rayas{background:repeating-linear-gradient(135deg,var(--rojo-claro) 0 9px,var(--rojo) 9px 20px)}
+.crema-cuadros{background:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 12px),repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 1px,transparent 1px 12px),#fffdf8;color:var(--cafe)}
+.rojo-cuadros{background:repeating-linear-gradient(0deg,rgba(255,150,140,.7) 0 2px,transparent 2px 14px),repeating-linear-gradient(90deg,rgba(255,150,140,.7) 0 2px,transparent 2px 14px),var(--rojo)}
+.verde-puntos{background:radial-gradient(circle,#5c9a82 2.5px,transparent 3px) 0 0/22px 22px,var(--verde)}
+.verde-diagonal{background:repeating-linear-gradient(135deg,#5c9a82 0 8px,var(--verde) 8px 18px)}
+.crema-rayas::before,.crema-cuadros::before{border-color:rgba(0,0,0,.2)}
+.dorado{background:linear-gradient(90deg,rgba(255,255,255,.18) 33%,transparent 33% 66%,rgba(255,255,255,.18) 66%),linear-gradient(180deg,#f1d67c,#c9a23a);color:#4a2e0a}
+.dorado::before{border-color:rgba(74,46,10,.45)}
+.dorado .lazo{position:absolute;left:50%;top:14%;width:34%;transform:translateX(-50%)}
+.pie{text-align:center;color:#7a6a5c;font-size:.9rem;margin:22px 0 0}
+
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,440px);width:100%;color:var(--cafe)}
+dialog::backdrop{background:rgba(40,25,20,.55)}
+dialog[open] .hoja{animation:abre .22s ease-out}
+@keyframes abre{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.hoja{background:var(--papel);border-radius:24px;padding:26px 22px 22px;max-height:86vh;overflow:auto}
+.fecha{margin:0 0 6px;color:var(--rojo);font-weight:600;font-size:.95rem}
+.hoja h3{font-family:Fraunces,Georgia,serif;font-weight:900;font-size:1.9rem;line-height:1.1;color:var(--tinta);margin:0 0 14px}
+.hoja img{display:block;width:100%;border-radius:14px;margin:0 0 14px}
+.hoja p.msg{font-size:1.1rem;line-height:1.55;white-space:pre-line;margin:0 0 18px}
+.hoja a.enlace{display:inline-block;margin:0 0 16px;padding:10px 16px;border-radius:999px;background:var(--verde);color:#fff;text-decoration:none;font-weight:600}
+.cerrar{display:block;width:100%;border:0;border-radius:999px;padding:13px;background:var(--rojo);color:#fff;font:600 1rem Outfit,sans-serif;cursor:pointer}
+.aviso{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--tinta);color:#fff;padding:12px 18px;border-radius:999px;font-size:.95rem;opacity:0;pointer-events:none;transition:.25s;max-width:90vw;text-align:center}
+.aviso.ver{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="tarjeta">
+  <h1 id="titulo">Diciembre con mi Nenuco</h1>
+  <p class="de" id="de">Un regalo de Manuela</p>
+  <svg class="adorno" width="130" height="30" viewBox="0 0 130 30" fill="none" stroke="#a52d2d" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 18c14-14 30-14 46-2 4 3 9 3 15-4"/><path d="M126 18c-14-14-30-14-46-2" /><path d="M65 6l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#a52d2d"/></svg>
+  <div class="cuenta" id="cuenta" aria-live="polite"></div>
+  <p class="cuenta-nota" id="nota"></p>
+  <h2>Diciembre de 2026</h2>
+  <div class="rejilla" id="rejilla"></div>
+  <p class="pie">Una casilla nueva cada día, hasta el 24.</p>
+</main>
+
+<dialog id="modal" aria-labelledby="m-titulo">
+  <div class="hoja">
+    <p class="fecha" id="m-fecha"></p>
+    <h3 id="m-titulo"></h3>
+    <img id="m-foto" alt="" hidden>
+    <p class="msg" id="m-msg"></p>
+    <a class="enlace" id="m-enlace" target="_blank" rel="noopener" hidden></a>
+    <button class="cerrar" id="m-cerrar" type="button">Cerrar</button>
+  </div>
+</dialog>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script>
+/* ============ 1. EDITA AQUÍ ============ */
+const PARA = "mi nenuco";
+const DE = "Un regalo de Manuela";
+const ANIO = 2026;
+
+/* Un objeto por día. Solo "mensaje" es obligatorio.
+   foto: ruta de una imagen dentro de la carpeta fotos/ (ej. "fotos/1.jpg")
+   enlace: { texto: "Escucha esto", url: "https://..." } */
+const DIAS = {
+  1:  { titulo: "Nuestra primer navidad", mensaje: "Fue pequeña, pero fue nuestra, la hicimos especial solo por ese detalle ❤️", foto : "fotos/1.jpg", enlace: { texto: "Escucha esto", url: "https://open.spotify.com/track/6U7yEVppOLVvWCKYnSAjC6?si=07a192fdf7694868" } },
+  2:  { titulo: "Día 2", mensaje: "Yo ya había ido el mar, pero ir contigo, se sintió como si fuera la primera vez, cada que lo recuerdo, pienso en las veces que hablamos frente al mar, como dijimos que queríamos y como llegue de enamorada, agradecí más que nunca el estar contigo y que coincidiermos para estar en ese momento a tu lado 💌", foto : "fotos/2.jpeg", enlace: { texto: "Qué mejor canción que está", url: "https://open.spotify.com/track/60u6hcpH5Qm1M3xESdNBrB?si=72240820ab204e84" } },
+  3:  { titulo: "Día 3", mensaje: "No puedo creer que este día empezó todo el gustico que le cogimos a este pueblo, que esperemos cada navidad para ir, que sea nuestro favorito, que disfrutemos el ir, el viaje, el camino, el llegar, que nos proyectemos a futuro, cositas como estás, me recuerdan todo el tiempo que estamos en algo muy mutuo y no hay palabras para explicar lo bien que siente eso ❤️‍🩹", foto : "fotos/3.jpeg", enlace: { texto: "Cada que vamos está pasa por mi mente", url: "https://open.spotify.com/track/6aommJFM8i3iT4inKuDSXh?si=590534f94e1344b4" } },
+  4:  { titulo: "Día 4", mensaje: "La cría que nos trajo más alegría y más locura, jajaja, sé que ha sido duro la crianza del canhijo, pero no cambiaría nada de lo que hemos hecho, todo va con  mucho amor, tú me haces ver como la mamá que lo cubre y luego nos regañas a los dos jajaja, sé que ambos te sacamos canas, pero también sé que el amor en está familia se desborda 🥰", foto : "fotos/4.jpeg", enlace: { texto: "No creo que la recuerdes, pero siempre que suena pienso en como supiste mis gustos tan rápido", url: "https://open.spotify.com/track/4EOVChDG9c5HX5jrNdBDd6?si=9299fe3c4dbd4c23" } },
+  5:  { titulo: "Día 5", mensaje: "Ay mi loquito, nuestra primer marcha juntas, para no haber ido y decir que no te gusta, te vi muy contenta y eso me alegro mucho más de lo que ya estaba, me fascina como te adaptas a todo y como siempre me haces sentir bien en todo 🐶", foto : "fotos/5.jpeg", enlace: { texto: "Creo que solo ese día, la escuche 10 veces", url: "https://open.spotify.com/track/1Y3hIs5TYN18Ymvnhd8At2?si=1e68d03f36494b5a" } },
+  6:  { titulo: "Día 6", mensaje: "Vos no tenés una sola idea de lo mucho que amo tu sonrisa, te lo vivo diciendo, pero una cosa es decir y otra lo que siento y las palabras se quedan cortas para todo lo que siento al ver esa hermosa sonrisa que tenes y como se te iluminan los ojos cuando estás feliz, espero me alcancé la vida para sacarte una día con día 🏩", foto : "fotos/6.jpeg", enlace: { texto: "Obvio debía ponerla", url: "https://open.spotify.com/track/4zhk2RS2EZODmBW6il55Qj?si=6684f52097b8404e" } },
+  7:  { titulo: "Día 7", mensaje: "Está demás decir que amo nuestras saliditas, esas escapadas que tenemos y como siempre terminamos teniedno una anecdota, como aquí, que no pudimos entrar a la iglesia jjaja amo todo eso, todo lo que sea nuevo y al lado de la mujer que amo 🌲", foto : "fotos/7.jpeg", enlace: { texto: "Te gusta, me gusta, nos gusta", url: "https://open.spotify.com/track/3CBEVPwR3kUXDoTx1lqFUQ?si=66aebedfe7e740f9" } },
+  8:  { titulo: "Día 8", mensaje: "No mi niño loco, como te me vas a quemar, Dios permita en un futuro puedas estar alejada de todo lo que sea fuego, jajaja, de acampar, me gustaron los perros y tú, a pesar de dormir mal, no sé cómo mantuviste tu positivismo y nos alegraste a todas, cosas como esas, me hacen amarte más y más 🧸", foto : "fotos/8.jpeg", enlace: { texto: "Dale la oportunidad", url: "https://open.spotify.com/track/724Txk8NEBXqNK7nIvY6MK?si=7d0d687285a64413" } },
+  9:  { titulo: "Día 9", mensaje: "Loco, yo sé que tendremos 3 sedes, que todo se nos seguirá dando de muy buena manera y que tendremos muchismo exito, todo es con tiemo, paciencicia y disciplina y son cosas que podemos empezar a poner en practica, la paciencia y disciplina, porque tiempo es lo que tenemos, pero todo con calma y amor, nos saldra muy bien y de muy bonita manera 👩‍❤️‍👩", foto : "fotos/9.jpeg", enlace: { texto: "Me encanta que la escuches", url: "https://open.spotify.com/track/6ZkcZMlq3Gu7Nv6DxU53MU?si=0cc9c3ac50e44fde" } },
+  10: { titulo: "Día 10", mensaje: "El cummpleaños de la mujer mía en un pueblito hermoso y que teníamos muchas ganas de conocer, vamos a volver, pero que lindo fue que la primer vez haya sido en una fecha tan linda como lo es tu cumpleaños (tan linda y especial, que nos salvaste del vacio jajaja) ☀️", foto : "fotos/10.jpeg", enlace: { texto: "Una casi tan linda como ese día", url: "https://open.spotify.com/track/4QuvjR6DLUuH1SqcfJN7gL?si=a3ff1fd34d614f43" } },
+  11: { titulo: "Día 11", mensaje: "Está foto me recuerda que estabas esperando que te besara jajaja no sabes lo difícil que fue no hacerlo, de todos los momentos que estuvismos cerquita y no hacerlo, muy duro amor, muy duro, agreadezco que hoy día lo puedo hacer cada que te veo 💒", foto : "fotos/11.jpeg", enlace: { texto: "Pega con el momento", url: "https://open.spotify.com/track/3aTj3J5DqhVpZ88UL559BG?si=742d2b11e9e644ce" } },
+  12: { titulo: "Día 12", mensaje: "Este día fue el primero que fuiste a mi casa jajaja hoy día lo recuerdo y me da risa, como casi no pasas del patio y ya pasas buscando a mi mamá donde sea que este a saludarla, me pone demasiado feliz ver lo bien que te llevas con ella y mi familia en general, me hace saber que todo lo que tenemos es muy lindo y bueno 🤞", foto : "fotos/12.jpeg", enlace: { texto: "Para que la recuerdes", url: "https://open.spotify.com/track/3lnaMCNOqHZHzUYdHP6TxA?si=fa0834c2bdc340a3" } },
+  13: { titulo: "Día 13", mensaje: "Wow, esa semana fue muy dura porque fue cuando perdí a Caramelo, el apoyo que tú me diste y como estuviste para mí, es algo que no puedo terminar de agradecer, recuerdo que me diste mucho apoyo, que estuviste para mí y que no me dejaste sola en ningún momento, no parare de agradecer todo lo que hace por mí y el como amo tu compañía tan incondicional ❤️‍🩹", foto : "fotos/13.jpeg", enlace: { texto: "Avisame cuando la escuches para la traduccíon", url: "https://open.spotify.com/track/6qk3jI8bKCgURI3h0d8zBZ?si=7425fea014564172" } },
+  14: { titulo: "Día 14", mensaje: "Más feliz que 10 con mi buso nuevo que me dió mi novia, creo que veníamos de Santa Elena y nos dió por parar en La central, esa carita que tenés, me mantiene enamorada, sos lo más lindo que mis ojos han visto 😍", foto : "fotos/14.jpeg", enlace: { texto: "PPara mi lindra y esa hermosa vibra", url: "https://open.spotify.com/track/7MmrcXVA7A5zZ2CbDuGHNa?si=56509a12bc4e4f0e" } },
+  15: { titulo: "Día 15", mensaje: "Quién diría que ese loco solo se iba a dejar poner ese traje y no iba a dejar que le pusieran nada más por el resto de la vida jajaj, nuestro primer halloween como familia enamorada 👯", foto : "fotos/15.jpeg", enlace: { texto: "Clasico para el día", url: "https://open.spotify.com/track/3xkFvdGjOFjv7yAj9CejBb?si=dc13bf866ffc40da" } },
+  16: { titulo: "Día 16", mensaje: "De mis fotos favoritas, cada que te acuestas en mi pecho, que me pides que te abrace, siento que estoy cuidando a esa hermosa niña y mientras yo esté, nada le pasará, siempre estaré para cuidarte y que te sientas tranquila conmigo 🐣", foto : "fotos/16.jpeg", enlace: { texto: "Para mi linda niña", url: "https://open.spotify.com/track/08QeHYIZWfw09FiKrD7gqA?si=a629343bc9d845b4" } },
+  17: { titulo: "Día 17", mensaje: "Aunque a veces sobre en esta familia, sé que el amor que nos tenemos todos, es algo demasiado bello y que se nota, amo verte con él y amo los momentos que podemos estar los 3 tranquilos en nuestros momentos familiares ❣️", foto : "fotos/17.jpeg", enlace: { texto: "Para que rte buena energía", url: "https://open.spotify.com/track/7pdFiZrGJfDYu3GQPCwhbf?si=0a4fcb89c7ca4d39" } },
+  18: { titulo: "Día 18", mensaje: "Agradezco a la vida por nuestra gente, porque llegaron personas tan lindoas como ellos, que no dejan pasar fechas importantes o que celebran todo como si fuera de ellos de la manera más bonita posible💓", foto : "fotos/18.jpeg", enlace: { texto: "Hoy es diferente jajaja", url: "https://open.spotify.com/track/281YJmnThveWjsWVic9Ym6?si=50e5901e03c54dcb" } },
+  19: { titulo: "Día 19", mensaje: "La segunda mrcha con mi loco, más suelto, más gay jajaja vivo enamorada de ti, de como me besas, abrazas, miras, de todo lo que viene contigo, deseo sean más marchas así, enamoradas 👭", foto : "fotos/19.jpeg", enlace: { texto: "Escucha, mi amor", url: "https://open.spotify.com/track/2osN0679YyvJ8WraFkWLph?si=6cbc28d10d1049e1" } },
+  20: { titulo: "Día 20", mensaje: "Gracias por hacermme sentir segura, creo que si no fuera por ti, no haría mucho de lo que hago hoy, me curas más de lo que tu crees, somos dos gafufas lindas 🥸", foto : "fotos/20.jpeg", enlace: { texto: "Para ti, mi amor", url: "https://open.spotify.com/track/6iOndD4OFo7GkaDypWQIou?si=0f885a43655f478a" } },
+  21: { titulo: "Día 21", mensaje: "Esas escapaditas un ratico a la calle donde sos tan loquito, que siempre me saca una sonrisa con las cosas que saca tu cerebro tan facilmente, no sé como le haces, pero todo eso me encanta, todo eso lo amo y lo quiero por mucho tiempo ⏳️", foto : "fotos/21.jpeg", enlace: { texto: "No podía faltar", url: "https://open.spotify.com/track/3S6RJCUm6TJCGyFnOopr4l?si=c38b1d9a860f4690" } },
+  22: { titulo: "Día 22", mensaje: "Gracias a la vida por ti, por tu amor, por tu ternura, tu delicadeza y ese hermoso corazón, una foto así, con  mi novia y mamita juntas, era algo que pense imposible y tú, lo hiciste real, no dejare de verte y agradecer lo bien que llegaste a hacer a mi vida 🧓", foto : "fotos/22.jpeg", enlace: { texto: "Tenía que dedicarte está", url: "https://open.spotify.com/track/4777sGsOdoM89vPH3CVoLe?si=58c04072f2ce4d73" } },
+  23: { titulo: "Día 23", mensaje: "Imaginate que tan bonita energía tienes, que niños y animales te aman, como no iba amarte yo? si yo veo todo eso y soy quien lo vive día tras día 🪐", foto : "fotos/23.jpeg", enlace: { texto: "Diciembre con mi loquito", url: "https://open.spotify.com/track/5pLDHytVHRM7eXnOy6zHM7?si=75695efd902546be" } },
+  24: { titulo: "Nochebuena", mensaje: "Y aquí estamos, una navidad más para la cuenta, juntas, felices y por un año más lleno de amor, salud y mucha abundancia, te amo con toda mi alma, tenlo siempre presente vida mía, FELIZ NAVIDAD MUJER HERMOSA!! 🎄", foto : "fotos/24.jpeg", enlace: { texto: "Nochebuena es hoy mamasota", url: "https://open.spotify.com/track/5Dc1LHpuOIYUZofJwF3FHL?si=383478bd34ab4b45" } },
+};
+/* ============ FIN DE LO QUE EDITAS ============ */
+
+const ORDEN = [19,9,3,5,16,7,23,4,11,22,6,12,14,13,8,18,24,21,1,20,17,2,10,15];
+const ANCHOS = [24,16,9,2];
+const ESTILOS = ["rojo-puntos","verde","crema-rayas","verde-cuadros","rojo-rayas","crema-cuadros","rojo-cuadros","verde-puntos","verde-diagonal"];
+const MESES_ES = "diciembre";
+const params = new URLSearchParams(location.search);
+const PRUEBA = params.get("test") === "1"; // ?test=1 abre todas las casillas
+
+document.getElementById("titulo").textContent = "Diciembre con " + PARA;
+document.getElementById("de").textContent = DE;
+document.title = "Diciembre para " + PARA;
+
+const fechaDia = n => new Date(ANIO, 11, n);
+const abierta = n => PRUEBA || Date.now() >= fechaDia(n).getTime();
+
+let vistos = new Set();
+try { vistos = new Set(JSON.parse(localStorage.getItem("adviento-vistos") || "[]")); } catch (e) {}
+const guardarVistos = () => { try { localStorage.setItem("adviento-vistos", JSON.stringify([...vistos])); } catch (e) {} };
+
+const LAZO = '<svg class="lazo" viewBox="0 0 100 60" fill="#fffaf3" stroke="#5a3a10" stroke-width="3" stroke-linejoin="round" aria-hidden="true"><path d="M50 30C38 6 6 8 8 28c2 16 30 10 42 2zM50 30c12-24 44-22 42-2-2 16-30 10-42 2z"/><path d="M44 32l-8 24 14-7 14 7-8-24z"/></svg>';
+const CANDADO = '<svg class="marca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const CHECK = '<svg class="marca" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+const rejilla = document.getElementById("rejilla");
+function pintar() {
+  rejilla.innerHTML = "";
+  const hoyN = (() => { const d = new Date(); return (d.getFullYear() === ANIO && d.getMonth() === 11) ? d.getDate() : 0; })();
+  ORDEN.forEach((n, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    const esUltimo = n === 24;
+    b.className = "dia " + (esUltimo ? "dorado" : ESTILOS[i % ESTILOS.length]);
+    if (ANCHOS.includes(n)) b.classList.add("ancho");
+    const ok = abierta(n);
+    if (!ok) b.classList.add("cerrado");
+    if (ok && n === hoyN && !vistos.has(n)) b.classList.add("hoy");
+    b.setAttribute("aria-label", "Día " + n + (ok ? "" : ", todavía bloqueado"));
+    b.innerHTML = (esUltimo ? LAZO : "") + '<span class="num">' + n + "</span>" + (!ok ? CANDADO : vistos.has(n) ? CHECK : "");
+    b.addEventListener("click", () => abrir(n));
+    rejilla.appendChild(b);
+  });
+}
+
+const modal = document.getElementById("modal");
+function abrir(n) {
+  if (!abierta(n)) { avisar("El día " + n + " se abre el " + n + " de " + MESES_ES + "."); return; }
+  const d = DIAS[n] || { mensaje: "" };
+  document.getElementById("m-fecha").textContent = n + " de " + MESES_ES + " de " + ANIO;
+  document.getElementById("m-titulo").textContent = d.titulo || "Día " + n;
+  document.getElementById("m-msg").textContent = d.mensaje || "";
+  const img = document.getElementById("m-foto");
+  if (d.foto) { img.src = d.foto; img.alt = d.titulo || ""; img.hidden = false; } else { img.hidden = true; img.removeAttribute("src"); }
+  const a = document.getElementById("m-enlace");
+  if (d.enlace && d.enlace.url) { a.href = d.enlace.url; a.textContent = d.enlace.texto || "Abrir enlace"; a.hidden = false; } else { a.hidden = true; }
+  vistos.add(n); guardarVistos(); pintar();
+  modal.showModal();
+}
+document.getElementById("m-cerrar").addEventListener("click", () => modal.close());
+modal.addEventListener("click", e => { if (e.target === modal) modal.close(); });
+
+let tAviso;
+function avisar(t) {
+  const el = document.getElementById("aviso");
+  el.textContent = t; el.classList.add("ver");
+  clearTimeout(tAviso); tAviso = setTimeout(() => el.classList.remove("ver"), 2400);
+}
+
+function cuenta() {
+  const cont = document.getElementById("cuenta"), nota = document.getElementById("nota");
+  const sig = ORDEN.slice().sort((a, b) => a - b).find(n => !abierta(n));
+  if (!sig) { cont.innerHTML = ""; nota.textContent = "Ya están todas abiertas. ¡Feliz Navidad, " + PARA + "!"; return; }
+  let ms = fechaDia(sig).getTime() - Date.now();
+  const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+  const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+  const m = Math.floor(ms / 6e4);
+  cont.innerHTML = "<div><b>" + d + "</b><span>días</span></div><div><b>" + h + "</b><span>horas</span></div><div><b>" + m + "</b><span>minutos</span></div>";
+  nota.textContent = "para abrir el día " + sig;
+}
+
+pintar(); cuenta();
+setInterval(() => { cuenta(); }, 30000);
+</script>
+</body>
+</html>
